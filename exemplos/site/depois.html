@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcenaria Ipê · móveis sob medida em Curitiba (exemplo fictício)</title>
+<style>
+:root{
+  --principal:#F3EEE6; --secundaria:#2B2420; --destaque:#A8471F;
+  --texto:#2B2420; --texto-suave:#6B5E55; --linha:#D9CFC3; --sobre-escuro:#F3EEE6; --sobre-escuro-suave:#C9BBAE;
+  --serif:"Tinos","Liberation Serif",Georgia,serif; --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --e1:8px; --e2:16px; --e3:24px; --e4:32px; --e5:40px; --e6:48px; --e8:64px; --e12:96px;
+  --r:4px; --dur:200ms;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--principal);color:var(--texto);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--e3)}
+header{display:flex;justify-content:space-between;align-items:center;padding:var(--e3) 0;border-bottom:1px solid var(--linha)}
+.marca{font:700 22px/1 var(--serif);letter-spacing:.01em;text-decoration:none}
+.marca span{color:var(--texto-suave);font:400 14px/1 var(--sans);margin-left:var(--e1)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--e3);border-radius:var(--r);background:var(--destaque);color:#fff;
+  text-decoration:none;font-weight:600;transition:background-color var(--dur) ease-out}
+.btn:hover,.btn:focus-visible{background:#8E3B18}
+.btn:focus-visible{outline:2px solid var(--secundaria);outline-offset:2px}
+.link{font-weight:600;text-underline-offset:4px}
+/* Abertura */
+.abertura{display:grid;grid-template-columns:7fr 5fr;gap:var(--e8);padding:var(--e12) 0 var(--e8)}
+h1{font:400 64px/1.05 var(--serif);letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--destaque)}
+.lead{font-size:20px;color:var(--texto-suave);margin-top:var(--e3);max-width:36ch}
+.acoes{display:flex;gap:var(--e3);align-items:center;margin-top:var(--e5)}
+.ficha{align-self:end;border-top:2px solid var(--secundaria)}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:var(--e2) var(--e3);padding-top:var(--e3)}
+.ficha dt{font-size:14px;color:var(--texto-suave)}
+.ficha dd{font-weight:500;text-align:right}
+/* Assinatura: régua */
+.regua{height:24px;margin:var(--e4) 0 var(--e2);
+  background:
+   repeating-linear-gradient(90deg,var(--secundaria) 0 1px,transparent 1px 80px) bottom/100% 16px no-repeat,
+   repeating-linear-gradient(90deg,var(--secundaria) 0 1px,transparent 1px 8px) bottom/100% 8px no-repeat;
+  border-bottom:1px solid var(--secundaria)}
+.secao{padding:var(--e8) 0}
+.titulo-secao{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e3)}
+h2{font:400 40px/1.1 var(--serif)}
+.nota{color:var(--texto-suave);font-size:15px}
+/* Projetos numerados */
+.projetos{list-style:none;padding:0;margin-top:var(--e3)}
+.projetos li{display:grid;grid-template-columns:64px 1fr 200px 160px;gap:var(--e3);align-items:baseline;
+  padding:var(--e3) 0;border-bottom:1px solid var(--linha)}
+.num{font:400 14px/1 var(--sans);color:var(--texto-suave)}
+.projetos h3{font:400 28px/1.2 var(--serif)}
+.projetos p{color:var(--texto-suave);font-size:15px;margin-top:var(--e1)}
+.medida{font-variant-numeric:tabular-nums;font-weight:500}
+.madeira{text-align:right;color:var(--texto-suave)}
+/* Etapas em faixa escura */
+.escuro{background:var(--secundaria);color:var(--sobre-escuro)}
+.escuro .nota{color:var(--sobre-escuro-suave)}
+.escuro .regua{filter:invert(1) brightness(1.6);opacity:.6}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e4);margin-top:var(--e3);list-style:none;padding:0}
+.etapas li{border-top:1px solid #5A4E46;padding-top:var(--e2)}
+.dia{font:400 14px/1 var(--sans);color:var(--sobre-escuro-suave)}
+.etapas h3{font:400 24px/1.2 var(--serif);margin:var(--e2) 0 var(--e1)}
+.etapas p{color:var(--sobre-escuro-suave);font-size:15px}
+/* Madeiras */
+table{width:100%;border-collapse:collapse;margin-top:var(--e3)}
+th,td{text-align:left;padding:var(--e2) 0;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-size:14px;font-weight:500;color:var(--texto-suave)}
+td:first-child{font:400 24px/1.2 var(--serif);width:24%}
+/* Contato */
+.contato{display:grid;grid-template-columns:7fr 5fr;gap:var(--e8);align-items:end}
+.contato address{font-style:normal;color:var(--texto-suave)}
+footer{border-top:1px solid var(--linha);padding:var(--e3) 0 var(--e5);font-size:14px;color:var(--texto-suave);display:flex;justify-content:space-between;gap:var(--e2)}
+@media (max-width:840px){
+  .abertura,.contato{grid-template-columns:1fr;gap:var(--e5);padding-top:var(--e6)}
+  h1{font-size:44px} h2{font-size:32px}
+  .projetos li{grid-template-columns:40px 1fr;gap:var(--e1) var(--e2)}
+  .medida,.madeira{grid-column:2;text-align:left}
+  .etapas{grid-template-columns:1fr 1fr}
+  .titulo-secao{flex-direction:column;gap:var(--e1)}
+  .marca span{display:none}
+  footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style></head><body>
+<div class="wrap">
+<header><a class="marca" href="#">Marcenaria Ipê<span>Curitiba · desde 1998</span></a>
+<a class="btn" href="https://wa.me/550000000000">Pedir orçamento</a></header>
+
+<section class="abertura">
+  <div>
+    <h1>Móveis sob medida em <em>madeira maciça</em>, desenhados com você.</h1>
+    <p class="lead">Medimos o seu espaço, desenhamos junto e fabricamos aqui na oficina do Boqueirão. Sem MDF, sem catálogo.</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/550000000000">Pedir orçamento</a><a class="link" href="#projetos">Ver projetos</a></div>
+  </div>
+  <div class="ficha"><dl>
+    <dt>Prazo médio</dt><dd>45 dias</dd>
+    <dt>Visita para medir</dt><dd>Sem custo em Curitiba</dd>
+    <dt>Garantia da estrutura</dt><dd>5 anos</dd>
+    <dt>Madeiras</dt><dd>Ipê, Freijó, Cumaru</dd>
+  </dl></div>
+</section>
+
+<div class="regua" aria-hidden="true"></div>
+<section class="secao" id="projetos">
+  <div class="titulo-secao"><h2>Projetos recentes</h2><p class="nota">Medidas reais de cada peça · largura × altura × profundidade</p></div>
+  <ol class="projetos">
+    <li><span class="num">01</span><div><h3>Estante de parede inteira</h3><p>Sala no Batel, com escada corrediça em latão.</p></div><span class="medida">4,20 × 2,70 × 0,38 m</span><span class="madeira">Freijó</span></li>
+    <li><span class="num">02</span><div><h3>Mesa de jantar para dez</h3><p>Tampo inteiriço de uma só tora, encaixes sem parafuso.</p></div><span class="medida">2,80 × 0,76 × 1,05 m</span><span class="madeira">Cumaru</span></li>
+    <li><span class="num">03</span><div><h3>Cozinha com bancada de ilha</h3><p>Portas em ripado, gavetas com corrediça oculta.</p></div><span class="medida">3,60 × 0,92 × 1,10 m</span><span class="madeira">Ipê</span></li>
+  </ol>
+</section>
+</div>
+
+<section class="secao escuro"><div class="wrap">
+  <div class="titulo-secao"><h2>Do primeiro contato à montagem</h2><p class="nota">Prazos de um projeto típico</p></div>
+  <div class="regua" aria-hidden="true"></div>
+  <ol class="etapas">
+    <li><span class="dia">Dia 1</span><h3>Visita e medição</h3><p>Vamos até você, medimos e entendemos como o espaço é usado.</p></li>
+    <li><span class="dia">Dia 7</span><h3>Desenho aprovado</h3><p>Planta e vistas com medidas. Ajustamos até ficar certo.</p></li>
+    <li><span class="dia">Dia 8 a 40</span><h3>Produção</h3><p>Na oficina, com fotos semanais do andamento.</p></li>
+    <li><span class="dia">Dia 45</span><h3>Montagem</h3><p>Equipe própria, sem terceirizar, e limpeza no fim.</p></li>
+  </ol>
+</div></section>
+
+<div class="wrap">
+<section class="secao">
+  <div class="titulo-secao"><h2>As madeiras que usamos</h2><p class="nota">Todas com origem documentada</p></div>
+  <table>
+    <thead><tr><th>Madeira</th><th>Cor e textura</th><th>Melhor para</th></tr></thead>
+    <tbody>
+      <tr><td>Ipê</td><td>Marrom escuro, muito densa</td><td>Bancadas, áreas externas, peças que sofrem uso</td></tr>
+      <tr><td>Freijó</td><td>Dourada, veios suaves</td><td>Estantes, armários, painéis</td></tr>
+      <tr><td>Cumaru</td><td>Marrom-avermelhada, firme</td><td>Mesas, pisos, escadas</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="regua" aria-hidden="true"></div>
+<section class="secao contato">
+  <div><h2>Conte o que você precisa. Respondemos no mesmo dia.</h2>
+  <div class="acoes"><a class="btn" href="https://wa.me/550000000000">Pedir orçamento</a></div></div>
+  <address>Oficina: Rua Exemplo, 000 · Boqueirão, Curitiba<br>Segunda a sexta, 8h às 18h<br>(41) 0000-0000</address>
+</section>
+<footer><span>Marcenaria Ipê · exemplo fictício para demonstração</span><span>CNPJ 00.000.000/0001-00</span></footer>
+</div>
+</body></html>
