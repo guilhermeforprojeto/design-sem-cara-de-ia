@@ -1,0 +1,55 @@
+/* Tokens de design para sistema web
+   https://github.com/guilhermeforprojeto/design-para-sistema-web
+   Troque as cores pelos papéis da sua marca; mantenha os nomes. */
+
+:root {
+  /* R3 · Espaçamento: múltiplos de 8. --esp-0-5 (4px) só para ajuste fino dentro de componentes pequenos. */
+  --esp-0-5: 4px;
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 40px;
+  --esp-6: 48px;
+  --esp-8: 64px;
+
+  /* R2 · Cores por papel (60-30-10) */
+  --cor-principal: #f7f7f5;      /* 60: fundo */
+  --cor-secundaria: #ffffff;     /* 30: cards, sidebar */
+  --cor-divisoria: #e6e6e1;      /* 30: linhas sutis */
+  --cor-destaque: #2f5bea;       /* 10: só a ação principal e estados ativos */
+  --cor-sobre-destaque: #ffffff;
+  --cor-texto: #1c1c1e;
+  --cor-texto-suave: #6b6b70;
+  --cor-erro: #c62828;           /* só onde o estado existe */
+
+  /* Hierarquia por tipografia, não por caixas */
+  --fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --texto-pequeno: 13px;
+  --texto-base: 15px;
+  --texto-titulo: 20px;
+  --texto-pagina: 28px;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 650;
+
+  /* Formas */
+  --raio-pequeno: 8px;
+  --raio: 12px;
+  --raio-grande: 16px;
+  --altura-controle: 40px;       /* alvo de clique mínimo */
+
+  /* R5 · Movimento: 150–250ms, ease-out */
+  --dur-rapida: 150ms;
+  --dur: 200ms;
+  --dur-lenta: 250ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1); /* ease-out */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 1ms;
+    --dur: 1ms;
+    --dur-lenta: 1ms;
+  }
+}
