@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes (depois)</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--fonte); font-size: var(--texto-base); background: var(--cor-principal); color: var(--cor-texto); }
+  .pagina { max-width: 960px; margin: 0 auto; padding: var(--esp-5) var(--esp-3); }
+
+  /* Cabeçalho: título forte + uma ação principal + o resto no menu */
+  .topo { display: flex; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-1); }
+  h1 { margin: 0; font-size: var(--texto-pagina); font-weight: var(--peso-forte); letter-spacing: -0.02em; flex: 1; }
+  .sub { margin: 0 0 var(--esp-3); color: var(--cor-texto-suave); }
+  .sub a { color: inherit; }
+
+  button { font: inherit; cursor: pointer; }
+  .btn { height: var(--altura-controle); padding: 0 var(--esp-2); border-radius: var(--raio-pequeno); border: 0; font-weight: var(--peso-medio);
+         transition: background-color var(--dur-rapida) var(--curva), color var(--dur-rapida) var(--curva), transform var(--dur-rapida) var(--curva); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 2px; }
+  .btn-principal { background: var(--cor-destaque); color: var(--cor-sobre-destaque); }
+  .btn-principal:hover { background: color-mix(in srgb, var(--cor-destaque) 88%, black); }
+  .btn-sutil { background: transparent; color: var(--cor-texto); }
+  .btn-sutil:hover { background: var(--cor-divisoria); }
+  .btn-perigo { background: transparent; color: var(--cor-erro); }
+  .btn-perigo:hover { background: color-mix(in srgb, var(--cor-erro) 10%, transparent); }
+
+  /* Menu "Mais ações" */
+  .menu { position: relative; }
+  .menu-lista { position: absolute; right: 0; top: calc(100% + var(--esp-1)); min-width: 200px; padding: var(--esp-1); margin: 0; list-style: none;
+                background: var(--cor-secundaria); border-radius: var(--raio); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+                opacity: 0; transform: translateY(-4px); pointer-events: none; z-index: 2;
+                transition: opacity var(--dur) var(--curva), transform var(--dur) var(--curva); }
+  .menu.aberto .menu-lista { opacity: 1; transform: none; pointer-events: auto; }
+  .menu-lista button { width: 100%; text-align: left; height: var(--altura-controle); padding: 0 var(--esp-2); border: 0; background: none; border-radius: var(--raio-pequeno); color: var(--cor-texto);
+                       transition: background-color var(--dur-rapida) var(--curva); }
+  .menu-lista button:hover, .menu-lista button:focus-visible { background: var(--cor-principal); outline: none; }
+
+  /* Lista: uma superfície só, sem card dentro de card */
+  .lista { background: var(--cor-secundaria); border-radius: var(--raio-grande); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: var(--texto-pequeno); font-weight: var(--peso-medio); color: var(--cor-texto-suave); padding: var(--esp-2); }
+  td { padding: var(--esp-2); border-top: 1px solid var(--cor-divisoria); }
+  td.nome { font-weight: var(--peso-medio); }
+  td.suave { color: var(--cor-texto-suave); }
+  tr.marcada td { background: color-mix(in srgb, var(--cor-destaque) 6%, var(--cor-secundaria)); }
+  th:first-child, td:first-child { width: var(--esp-6); }
+  input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--cor-destaque); }
+  .acao-linha { opacity: 0; transition: opacity var(--dur-rapida) var(--curva); }
+  tr:hover .acao-linha, .acao-linha:focus-visible { opacity: 1; }
+
+  /* Barra contextual: só aparece com item selecionado */
+  .barra { position: fixed; left: 50%; bottom: var(--esp-3); display: flex; align-items: center; gap: var(--esp-1);
+           padding: var(--esp-1) var(--esp-1) var(--esp-1) var(--esp-2); border-radius: var(--raio-grande);
+           background: var(--cor-texto); color: var(--cor-principal); box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+           opacity: 0; transform: translate(-50%, var(--esp-2)); pointer-events: none;
+           transition: opacity var(--dur-lenta) var(--curva), transform var(--dur-lenta) var(--curva); }
+  .barra.visivel { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .barra span { margin-right: var(--esp-1); }
+  .barra .btn-sutil { color: var(--cor-principal); }
+  .barra .btn-sutil:hover { background: rgb(255 255 255 / 0.12); }
+  .barra .btn-perigo { color: #ff8a80; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <div class="topo">
+    <h1>Clientes</h1>
+    <div class="menu" data-menu>
+      <button class="btn btn-sutil" aria-haspopup="true" aria-expanded="false" data-abrir>Mais ações</button>
+      <ul class="menu-lista" role="menu">
+        <li><button role="menuitem">Exportar CSV</button></li>
+        <li><button role="menuitem">Atualizar lista</button></li>
+      </ul>
+    </div>
+    <button class="btn btn-principal">Importar CSV</button>
+  </div>
+  <p class="sub">4 clientes · <a href="#">Como importar</a></p>
+
+  <div class="lista">
+    <table>
+      <thead><tr><th><input type="checkbox" aria-label="Selecionar todos" data-todos></th><th>Nome</th><th>E-mail</th><th>Telefone</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Selecionar Ana Souza"></td><td class="nome">Ana Souza</td><td class="suave">ana@exemplo.com</td><td class="suave">(11) 90000-0001</td><td><button class="btn btn-sutil acao-linha">Editar</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Selecionar Ana Souza"></td><td class="nome">Ana Souza</td><td class="suave">ana.souza@exemplo.com</td><td class="suave">(11) 90000-0001</td><td><button class="btn btn-sutil acao-linha">Editar</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Selecionar Bruno Lima"></td><td class="nome">Bruno Lima</td><td class="suave">bruno@exemplo.com</td><td class="suave">(21) 90000-0002</td><td><button class="btn btn-sutil acao-linha">Editar</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Selecionar Carla Dias"></td><td class="nome">Carla Dias</td><td class="suave">carla@exemplo.com</td><td class="suave">(31) 90000-0003</td><td><button class="btn btn-sutil acao-linha">Editar</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div class="barra" role="toolbar" aria-label="Ações da seleção" data-barra>
+  <span data-contagem>0 selecionados</span>
+  <button class="btn btn-sutil">Unir duplicados</button>
+  <button class="btn btn-sutil">Exportar</button>
+  <button class="btn btn-perigo">Excluir</button>
+</div>
+
+<script>
+  const menu = document.querySelector('[data-menu]');
+  const abrir = menu.querySelector('[data-abrir]');
+  function alternar(aberto) {
+    menu.classList.toggle('aberto', aberto);
+    abrir.setAttribute('aria-expanded', aberto);
+    if (aberto) menu.querySelector('[role=menuitem]').focus();
+  }
+  abrir.addEventListener('click', () => alternar(!menu.classList.contains('aberto')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) alternar(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { alternar(false); abrir.focus(); } });
+
+  const caixas = [...document.querySelectorAll('tbody input[type=checkbox]')];
+  const todos = document.querySelector('[data-todos]');
+  const barra = document.querySelector('[data-barra]');
+  function atualizar() {
+    const n = caixas.filter(c => c.checked).length;
+    caixas.forEach(c => c.closest('tr').classList.toggle('marcada', c.checked));
+    barra.classList.toggle('visivel', n > 0);
+    barra.querySelector('[data-contagem]').textContent = n === 1 ? '1 selecionado' : `${n} selecionados`;
+    todos.checked = n === caixas.length; todos.indeterminate = n > 0 && n < caixas.length;
+  }
+  caixas.forEach(c => c.addEventListener('change', atualizar));
+  todos.addEventListener('change', () => { caixas.forEach(c => c.checked = todos.checked); atualizar(); });
+</script>
+</body>
+</html>

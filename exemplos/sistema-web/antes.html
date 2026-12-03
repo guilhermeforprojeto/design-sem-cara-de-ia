@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes (antes)</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #eef3ff; color: #222; }
+  .pagina { padding: 22px 30px; }
+  h1 { margin: 0 0 7px; font-size: 22px; }
+  .ajuda { border: 1px solid #9bb3ff; background: #dfe8ff; padding: 13px; margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .btn-primary { border: 2px solid #1d4ed8; border-radius: 6px; padding: 9px 14px; font-weight: bold; cursor: pointer; transition: all 600ms linear; }
+  .btn-primary:hover { transform: scale(1.06); }
+  .azul { background: #2563eb; color: #fff; } .verde { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .roxo { background: #9333ea; color: #fff; border-color: #9333ea; } .laranja { background: #f97316; color: #fff; border-color: #f97316; }
+  .vermelho { background: #dc2626; color: #fff; border-color: #dc2626; } .ciano { background: #0891b2; color: #fff; border-color: #0891b2; }
+  .card { border: 2px solid #94a3b8; background: #fff; padding: 15px; border-radius: 10px; }
+  .card-interno { border: 1px solid #cbd5e1; padding: 11px; border-radius: 6px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; font-size: 14px; }
+  th { background: #c7d7fe; }
+  td button { margin-right: 5px; padding: 5px 9px; font-size: 12px; }
+  .decor { height: 6px; background: linear-gradient(90deg, #f43f5e, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); margin: 14px 0; border-radius: 3px; animation: brilho 900ms infinite alternate; }
+  @keyframes brilho { from { opacity: .4; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1>Gerenciamento de Clientes</h1>
+  <div class="ajuda">Nesta página você pode visualizar, cadastrar, importar, exportar, mesclar e excluir os clientes cadastrados no sistema. Para importar, use um arquivo CSV com as colunas nome, e-mail e telefone separadas por vírgula. Para mesclar duplicados, marque os clientes e use o botão correspondente. Para exportar, escolha o formato desejado.</div>
+  <div class="decor"></div>
+  <div class="acoes">
+    <button class="btn-primary azul">Adicionar novo cliente ao sistema</button>
+    <button class="btn-primary verde">Clique aqui para importar seu arquivo CSV</button>
+    <button class="btn-primary roxo">Exportar todos os clientes</button>
+    <button class="btn-primary laranja">Unir clientes duplicados selecionados</button>
+    <button class="btn-primary ciano">Atualizar</button>
+    <button class="btn-primary vermelho">Excluir clientes selecionados</button>
+  </div>
+  <div class="card">
+    <strong>Lista de clientes</strong>
+    <div class="card-interno">
+      <table>
+        <tr><th></th><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Ações</th></tr>
+        <tr><td><input type="checkbox"></td><td>Ana Souza</td><td>ana@exemplo.com</td><td>(11) 90000-0001</td><td><button>Editar</button><button>Excluir</button><button>Ver</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>Ana Souza</td><td>ana.souza@exemplo.com</td><td>(11) 90000-0001</td><td><button>Editar</button><button>Excluir</button><button>Ver</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>Bruno Lima</td><td>bruno@exemplo.com</td><td>(21) 90000-0002</td><td><button>Editar</button><button>Excluir</button><button>Ver</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>Carla Dias</td><td>carla@exemplo.com</td><td>(31) 90000-0003</td><td><button>Editar</button><button>Excluir</button><button>Ver</button></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
